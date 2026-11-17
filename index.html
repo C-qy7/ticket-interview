@@ -177,7 +177,7 @@ button:focus-visible,.chip:focus-visible,.acc-head:focus-visible,.qa-q:focus-vis
 .term-in input{flex:1;background:transparent;border:none;outline:none;color:#e8f2ff;font-family:Consolas,"Courier New",monospace;font-size:14px;caret-color:#7ef0b2}
 .term-in input::placeholder{color:#4a648c}
 .codebox{background:#eef4ff;border:1px solid #dbe7f8;border-radius:8px;padding:8px 12px;font-family:Consolas,monospace;font-size:13px;color:var(--navy);margin:6px 0;white-space:pre-wrap;line-height:1.8}
-@media (max-width:900px){ .lab-grid{grid-template-columns:1fr} .lab-task{position:static;max-height:none} .term-scr{height:340px} }
+@media (max-width:900px){ .lab-grid{grid-template-columns:1fr} .lab-task{position:static;max-height:none} .term-scr{height:340px} .lab-steps{max-height:190px;overflow:auto} }
 /* ===== 术语卡片抽查 / 生词本 ===== */
 .drill-bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px;padding-top:12px;border-top:1px dashed var(--line)}
 .drill-bar .chip{padding:7px 13px;font-size:12.5px}
@@ -204,6 +204,16 @@ button:focus-visible,.chip:focus-visible,.acc-head:focus-visible,.qa-q:focus-vis
 .topic-bar i{display:block;height:100%;border-radius:99px}
 .topic-val{color:var(--muted);text-align:right}
 @media (max-width:640px){ .topic-row{grid-template-columns:78px 1fr;gap:6px} .topic-val{grid-column:1 / -1;text-align:left;margin-top:-4px} .drill-term{font-size:24px} }
+/* ===== 国际出票全流程 ===== */
+.flow-phase{font-size:12px;color:var(--muted);margin:6px 0 2px}
+.flow-docs{display:grid;gap:10px;margin-top:12px}
+.flow-doc{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;box-shadow:var(--shadow)}
+.flow-doc h4{font-size:12.5px;color:var(--navy);margin-bottom:6px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.flow-doc pre{margin:0;font-family:Consolas,"Courier New",monospace;font-size:11.5px;line-height:1.65;white-space:pre-wrap;word-break:break-word;color:#334155}
+.flow-doc .tag{font-size:10.5px;font-weight:600;color:var(--green);background:var(--greenbg);border-radius:999px;padding:1px 7px}
+.flow-doc.empty pre{color:var(--muted)}
+.flow-why{background:#eef4ff;border-left:3px solid var(--blue);padding:9px 12px;border-radius:0 8px 8px 0;font-size:12.5px;color:var(--navy);margin-top:10px;line-height:1.7}
+.flow-why b{color:var(--blue)}
 /* ===== 打印速查表 ===== */
 .sheet h3{font-size:15px;color:var(--navy);margin:22px 0 8px;padding-bottom:6px;border-bottom:2px solid var(--sky)}
 .sheet h2{font-size:19px;color:var(--navy);margin-bottom:2px}
@@ -259,6 +269,7 @@ button:focus-visible,.chip:focus-visible,.acc-head:focus-visible,.qa-q:focus-vis
   <button data-tab="eterm">🖥️ ETERM实操</button>
   <button data-tab="gdslab">🌐 GDS模拟</button>
   <button data-tab="chg">🔄 退改换开</button>
+  <button data-tab="issue">🎫 出票实战</button>
   <button data-tab="plan">📅 学习计划</button>
   <button data-tab="sheet">📄 速查表</button>
 </nav>
@@ -1144,6 +1155,397 @@ H舱  起飞前24h以上退20% → 24h内退30% → 起飞后50%
     <div class="quote">"退改签我先分清自愿还是非自愿：航司原因的延误取消，旅客免费改退，这个钱不能收错；自愿变更就查运价规则 Cat 16——同舱改期收手续费，票价变了走换开：新票价减原票价加手续费，补差或出 EMD 残值。退票按梯度扣费，特价舱不退不改的，先跟客人说清楚再操作。"</div>
     <p class="muted">再补一句加分项："我特别关注 ADM 管控：换开前双人复核 FO 行、非自愿变更绝不收手续费、所有报价都留文字记录——这样代理不会被航司开罚单。"</p>
   </div>
+</section>
+
+<!-- ============ 国际出票全流程 ============ -->
+<section id="tab-issue" class="tab">
+  <div class="card">
+    <div class="weekbar"><h3>🎫 国际机票预订出票全流程</h3><span class="badge red">岗位核心 · 学完能独立出票</span></div>
+    <p>这一页把「接需求 → 查航班 → 建 PNR → 算运价 → 出票 → 交付 → 售后」拆成每一步的动作、指令和检查点，最后用一套<b>带状态的仿真终端</b>完整跑一遍：它会记录你建的航段、姓名、证件、TST 和票号，顺序错了会像真实系统一样报错。</p>
+    <div class="stepflow">
+      <div class="sf">① 接单确认<small>15 项需求清单</small></div>
+      <div class="sf">② 查航班<small>AV/AN 读回显</small></div>
+      <div class="sf">③ 建 PNR<small>姓名/证件/时限</small></div>
+      <div class="sf">④ 计价<small>运价+税=TST</small></div>
+      <div class="sf">⑤ 出票<small>三件套+票号</small></div>
+      <div class="sf">⑥ 交付售后<small>行程单/变动/退改</small></div>
+    </div>
+    <div class="tip">⚠️ 本页指令为通用教学格式，各公司系统版本、授权和操作规范不同——<b>把它当"上岗前的地图"</b>，入职后第一件事是拿公司《出票作业手册》对照一遍。数据与票价均为教学演示值。</div>
+  </div>
+
+  <h2 class="sec">📚 教程：从接单到交付（9 个模块）</h2>
+
+  <div class="card acc">
+    <div class="acc-head">模块 1｜接单：把需求问全，否则后面全白干<span style="color:var(--muted);font-weight:normal;font-size:12px">15 项清单</span></div>
+    <div class="acc-body">
+      <p><b>出票事故 80% 出在接单环节。</b>下面这张表每接一单过一遍；问不全就别急着订座——订了再改轻则收改期费，重则吃 ADM。</p>
+      <table class="tbl">
+        <tr><th style="width:110px">项目</th><th>要问到什么</th><th>问错/漏问的后果</th></tr>
+        <tr><td>旅客类型</td><td>成人 ADT / 儿童 CHD（2–11 岁，按<b>出发日</b>算）/ 婴儿 INF（&lt;2 岁，不占座，须成人陪同）</td><td>儿童按成人出票多花钱；婴儿占座出票直接废票</td></tr>
+        <tr><td>姓名</td><td>与护照<b>完全一致</b>的拼写、姓/名顺序、中间名、称谓（MR/MS/MRS）</td><td>错一个字母可能无法登机，改名多数要退票重开</td></tr>
+        <tr><td>证件</td><td>护照号、国籍、出生日期、有效期（一般要求≥6 个月）、签发国</td><td>APIS/DOCS 录错，值机被拒</td></tr>
+        <tr><td>行程</td><td>出发地/目的地三字码、单程/往返/缺口程/多目的地、是否接受中转</td><td>航段订错=退改，联程还可能整张作废</td></tr>
+        <tr><td>日期时间</td><td>出发日期、回程日期、时间偏好（早/晚班）、时区别搞错</td><td>日期错是最常见的 ADM 之一</td></tr>
+        <tr><td>舱位/预算</td><td>经济/公务/头等、是否接受中转、预算区间</td><td>报完价再改舱，客人体验差</td></tr>
+        <tr><td>行李</td><td>几件托运、是否有超规行李/乐器/宠物</td><td>低价票不含托运，登机口补买贵几倍</td></tr>
+        <tr><td>特殊服务</td><td>餐食（素/清真/儿童餐）、轮椅、婴儿摇篮、无成人陪伴儿童 UM</td><td>起飞前 24–48 小时才申请，可能来不及</td></tr>
+        <tr><td>联系方式</td><td>手机号、邮箱（航变通知全靠它）</td><td>航班变动联系不上，投诉率飙升</td></tr>
+        <tr><td>出票时限</td><td>客人最晚什么时候付款出票、是否接受先占座</td><td>超时限座位被取消，价格也可能变</td></tr>
+        <tr><td>支付</td><td>现金/对公转账/信用卡；信用卡需持卡人姓名与授权</td><td>盗刷拒付，钱票两空</td></tr>
+        <tr><td>发票/行程单</td><td>是否需要报销、抬头、税号、邮寄方式</td><td>出票后再改抬头麻烦</td></tr>
+        <tr><td>签证</td><td>护照国籍、目的地签证、<b>中转国过境签</b>（申根/美国/加拿大/日韩/港澳）</td><td>客人到机场被拒登机，回头找你</td></tr>
+        <tr><td>联程保护</td><td>是否同一张票、是否同一联盟/有联运协议</td><td>分开出票，前段延误后段不赔</td></tr>
+        <tr><td>常客/协议</td><td>常客卡号、企业协议号、指定运价（CAT35/Tour Code）</td><td>漏录常客里程，客人投诉</td></tr>
+      </table>
+      <p><b>姓名规则（最容易被忽略的细节）：</b></p>
+      <table class="tbl">
+        <tr><th style="width:130px">场景</th><th>正确做法</th><th>常见错误</th></tr>
+        <tr><td>成人</td><td>姓/名，后加称谓：<code>ZHANG/SAN MR</code>；女士 <code>MS</code>，已婚 <code>MRS</code></td><td>把名当姓、漏称谓</td></tr>
+        <tr><td>儿童</td><td><code>ZHANG/SAN CHD</code>（系统按 CHD 计价）</td><td>用成人票出儿童，浪费差价</td></tr>
+        <tr><td>婴儿</td><td><code>ZHANG/BABY INF</code>，挂在成人名下，不占座</td><td>给婴儿订了座位（多买一张票）</td></tr>
+        <tr><td>中间名</td><td>按护照：<code>SMITH/JOHN ROBERT MR</code>（名+中间名，空格分隔）</td><td>漏中间名，值机对不上</td></tr>
+        <tr><td>复姓/双姓</td><td>按护照顺序，姓在前：<code>OUYANG/NA MR</code></td><td>拆成 OU/YANG</td></tr>
+        <tr><td>生僻字</td><td>用护照上的拼音，不要自己造字</td><td>系统无此字，用同音字导致不符</td></tr>
+        <tr><td>拼写</td><td>全大写、不加空格和符号，与护照机读区一致</td><td>多空格、加点、加逗号</td></tr>
+      </table>
+      <p><b>报价前必须问清的 8 件事：</b></p>
+      <ol style="margin-left:18px;font-size:13.5px">
+        <li>预算上限是多少？——决定推荐公布价还是私价/中转方案。</li>
+        <li>能不能接受中转？最长接受几小时？——直飞贵，中转便宜但有时刻风险。</li>
+        <li>行李几件？——低价票不含托运，报价必须把行李费算进去。</li>
+        <li>会不会改期/退票？——要退改就选高舱位，别只看裸价。</li>
+        <li>要不要报销？——发票抬头、税号先拿到。</li>
+        <li>护照号/有效期？——有效期不足 6 个月要提前提醒。</li>
+        <li>有没有常客卡/企业协议？——能省则省，也是加分项。</li>
+        <li>最晚什么时候出票？——决定你能不能等价格。</li>
+      </ol>
+      <div class="tip">💡 话术模板：「张先生，跟您确认一下：10 月 20 日北京—法兰克福，国航 CA931 直飞，经济舱，1 位成人，护照姓名 ZHANG/SAN，含 1 件 23kg 托运，含税总价 5100 元，出票后不可退、改期收 800 元+差价。确认无误我现在给您占座，30 分钟内出票，可以吗？」</div>
+    </div>
+  </div>
+
+  <div class="card acc">
+    <div class="acc-head">模块 2｜查航班：AV/AN 每个字段都要看懂<span style="color:var(--muted);font-weight:normal;font-size:12px">舱位·中转·代码共享</span></div>
+    <div class="acc-body">
+      <p><b>AV（ETERM）/ AN（Amadeus）回显逐字段拆解：</b></p>
+      <div class="pnrbox">AN20OCTPEKFRA
+1  CA931  PEKFRA  1345  1835  77W  0  M  J9 C9 D9 Z9 Y9 B9 M9 H9 K9 L9
+2  LH721  PEKFRA  1030  1435  388  0  M  J9 C9 D9 Z9 Y9 B9 M9 H9 K9 L9
+3  CA965* PEKFRA  0200  0540  789  0  M  Y9 B9 M9 H9 K9 L9</div>
+      <table class="tbl">
+        <tr><th style="width:100px">字段</th><th>含义</th><th>看点</th></tr>
+        <tr><td>行号 1/2/3</td><td>订座时要引用的序号</td><td>SS1Y1 就是订第 1 行</td></tr>
+        <tr><td>CA931</td><td>航班号；带 <code>*</code> 通常是代码共享</td><td>要确认<b>实际承运人</b></td></tr>
+        <tr><td>PEKFRA</td><td>航段（出发三字码+到达三字码）</td><td>别把城市码和机场码搞混</td></tr>
+        <tr><td>1345 1835</td><td>起飞/到达时刻（当地时间）</td><td>跨时区行程要算飞行时长</td></tr>
+        <tr><td>77W / 388 / 789</td><td>机型</td><td>宽体/窄体、是否有平躺商务舱</td></tr>
+        <tr><td>0</td><td>经停次数</td><td>0=直飞；1=经停一站</td></tr>
+        <tr><td>M</td><td>餐食代码</td><td>部分廉航无餐</td></tr>
+        <tr><td>J9 C9 Y9 B9…</td><td>各舱位余座：<code>9</code>=9 个以上，<code>0</code>=关舱</td><td>要的舱位没座就换舱或换航班</td></tr>
+      </table>
+      <p><b>航段状态码（PNR 里天天见）：</b></p>
+      <table class="tbl">
+        <tr><th>代码</th><th>含义</th><th>能不能出票</th></tr>
+        <tr><td>RR / HK</td><td>已确认（Holds Confirmed）</td><td>✅ 可以</td></tr>
+        <tr><td>HL</td><td>候补（Waitlist）</td><td>❌ 没确认不能出票</td></tr>
+        <tr><td>UC / UN</td><td>不接受销售 / 未处理</td><td>❌ 需换航班</td></tr>
+        <tr><td>US</td><td>已取消/未确认</td><td>❌ 需重新订</td></tr>
+        <tr><td>NO</td><td>无此航班/无座</td><td>❌</td></tr>
+      </table>
+      <p><b>中转与联程，三件事必须看：</b></p>
+      <ul style="margin-left:18px;font-size:13.5px">
+        <li><b>MCT（最短转机时间）</b>：机场/航司规定的最小衔接时间。低于 MCT 的系统根本不让订，硬拼会掉段。</li>
+        <li><b>联程保护</b>：同一张票、同一联盟或有联运协议，前段延误航司负责改签；<b>分开出票</b>就没有保护，后段误机自担。</li>
+        <li><b>行李直挂</b>：同票联程一般可直挂到终点；跨航司/跨联盟要确认；转机要取行李重新托运的，必须留足时间。</li>
+      </ul>
+      <p><b>代码共享（Code Share）识别：</b>销售航班号是 A 航司，实际承运是 B 航司。值机柜台、行李规则、退改政策可能都按<b>实际承运人</b>走——报价时要说清「航班号是 CA，实际由 LH 执飞」，客人到机场找不到柜台就麻烦了。</p>
+      <p><b>舱位怎么选（教学示意）：</b></p>
+      <table class="tbl">
+        <tr><th>舱位</th><th>价格</th><th>退改</th><th>适合</th></tr>
+        <tr><td>Y 全价经济</td><td>最贵</td><td>最宽松，多数可免费改/退</td><td>行程不确定、报销无所谓的商务客</td></tr>
+        <tr><td>B / M / H 中折</td><td>中</td><td>收费改期、部分可退</td><td>大多数休闲客，性价比最高</td></tr>
+        <tr><td>K / L / Q 低折</td><td>便宜</td><td>改期费较高、退票费高</td><td>行程确定的客人</td></tr>
+        <tr><td>V / T / E 特价</td><td>最便宜</td><td>多为不退不改，只退税费</td><td>价格敏感、确定不走</td></tr>
+      </table>
+      <div class="tip">💡 面试/实操话术：「客人要便宜但可能改期」→ 推中折舱位（H/K/L），比全价便宜、又有一定灵活性；特价票一定先讲清「不退不改」。</div>
+      <p><b>四大系统查航班指令对照：</b></p>
+      <table class="tbl">
+        <tr><th>系统</th><th>查可用</th><th>订座</th><th>封口</th></tr>
+        <tr><td>ETERM</td><td><code>AV:H/PEKFRA/20OCT</code></td><td><code>SS:CA931/Y/20OCT/PEKFRA/NN1</code></td><td><code>@</code></td></tr>
+        <tr><td>Amadeus</td><td><code>AN20OCTPEKFRA</code></td><td><code>SS1Y1</code></td><td><code>ET</code></td></tr>
+        <tr><td>Sabre</td><td><code>120OCTPEKFRA</code></td><td><code>0Y1</code></td><td><code>E</code></td></tr>
+        <tr><td>Galileo</td><td><code>A20OCTPEKFRA</code></td><td><code>N1Y1</code></td><td><code>E</code></td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="card acc">
+    <div class="acc-head">模块 3｜建 PNR：姓名、证件、联系、时限、特殊服务<span style="color:var(--muted);font-weight:normal;font-size:12px">顺序不能乱</span></div>
+    <div class="acc-body">
+      <p><b>标准动作顺序：</b>订座 SS → 姓名 NM → 联系 CT/AP → 证件/服务 SSR → 出票时限 TK → 封口 @。<b>顺序乱了系统会报错</b>（比如没姓名就封口 = NO NAME）。</p>
+      <div class="stepflow">
+        <div class="sf">① 订座<small>SS</small></div>
+        <div class="sf">② 姓名<small>NM</small></div>
+        <div class="sf">③ 联系<small>CT/AP</small></div>
+        <div class="sf">④ 证件/服务<small>SSR</small></div>
+        <div class="sf">⑤ 时限<small>TK/TKTL</small></div>
+        <div class="sf">⑥ 封口<small>@ / ET</small></div>
+        <div class="sf">⑦ 回读<small>RT</small></div>
+      </div>
+      <p><b>姓名录入（ETERM / Amadeus）：</b></p>
+      <div class="codebox">ETERM   ：NM:1ZHANG/SAN MR        （人数+姓/名+称谓）
+Amadeus ：NM1ZHANG/SAN MR
+多人同姓 ：NM:2ZHANG/SAN MR/ZHANG/SI MR   （人数=2）
+儿童     ：NM:1ZHANG/SAN CHD
+婴儿     ：NM:1ZHANG/BABY INF（挂在成人名下，不占座）</div>
+      <p><b>证件 SSR DOCS 每个字段都要对：</b></p>
+      <div class="codebox">SR DOCS CA HK1/P/CN/E12345678/CN/10OCT85/M/20OCT36/ZHANG/SAN
+        │      │  │  │   │        │   │       │  │      │     └ 名
+        │      │  │  │   │        │   │       │  │      └ 姓
+        │      │  │  │   │        │   │       │  └ 证件有效期
+        │      │  │  │   │        │   │       └ 性别 M/F
+        │      │  │  │   │        │   └ 出生日期
+        │      │  │  │   │        └ 国籍
+        │      │  │  │   └ 证件号码
+        │      │  │  └ 证件类型 P=护照
+        │      │  └ 持证人类型（P=旅客）
+        │      └ 航段/状态（HK1=已确认1人）
+        └ 航司代码</div>
+      <p><b>常用 SSR 服务代码：</b></p>
+      <table class="tbl">
+        <tr><th>代码</th><th>用途</th><th>备注</th></tr>
+        <tr><td><code>DOCS</code></td><td>护照/证件信息（APIS 用）</td><td>国际票必录，字段错=值机被拒</td></tr>
+        <tr><td><code>FQTV</code></td><td>常客卡号</td><td>记得对应航司</td></tr>
+        <tr><td><code>SPML</code></td><td>特殊餐食：VGML 素 / MOML 清真 / CHML 儿童餐</td><td>一般起飞前 24–48 小时截止</td></tr>
+        <tr><td><code>WCHR / WCHS / WCHC</code></td><td>轮椅：能走远路 / 不能走阶梯 / 完全不能走</td><td>要提前向航司申请</td></tr>
+        <tr><td><code>BSCT</code></td><td>婴儿摇篮</td><td>限特定机型/舱位</td></tr>
+        <tr><td><code>UMNR</code></td><td>无成人陪伴儿童</td><td>多数航司只收直飞，需家长接送</td></tr>
+        <tr><td><code>INFT</code></td><td>婴儿信息（关联成人）</td><td>与 INF 姓名配套</td></tr>
+      </table>
+      <p><b>出票时限 TKTL：</b>订座不等于成交。航司给每个订座一个出票 deadline（如 <code>TKTL20OCT</code> / <code>TK:TL/1200/20OCT/PEK</code>），超时未出票座位自动取消，价格也可能变。<b>旺季、低价舱尤其要盯。</b></p>
+      <p><b>封口与回读：</b>封口后系统返回 6 位记录编号（如 2ABC3D / H4J8KL）。<b>封口后必须 RT 回读一遍</b>，检查 8 项：姓名拼写、航段日期/时刻、舱位、状态码（RR/HK）、人数、联系方式、TKTL、SSR 是否齐全。</p>
+      <p><b>常见报错与处理：</b></p>
+      <table class="tbl">
+        <tr><th style="width:200px">报错</th><th>原因</th><th>处理</th></tr>
+        <tr><td>NO NAME</td><td>没录姓名就封口</td><td>补 NM 再封口</td></tr>
+        <tr><td>PROTECT / SEATS</td><td>舱位受保护/无座</td><td>换舱位或换航班</td></tr>
+        <tr><td>CHECK CONTINUITY</td><td>航段衔接不上</td><td>检查顺序/日期，补缺口航段</td></tr>
+        <tr><td>TIME</td><td>超出票时限</td><td>重新订座或申请延长</td></tr>
+        <tr><td>CONTACT ELEMENT MISSING</td><td>缺联系组</td><td>补 CT/AP</td></tr>
+        <tr><td>DUPLICATE</td><td>重复订座</td><td>取消多余的，避免重复出票</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="card acc">
+    <div class="acc-head">模块 4｜运价：从公布价到 TST，钱是怎么算出来的<span style="color:var(--muted);font-weight:normal;font-size:12px">运价+税=总价</span></div>
+    <div class="acc-body">
+      <p><b>先分清四种价：</b></p>
+      <table class="tbl">
+        <tr><th style="width:120px">类型</th><th>是什么</th><th>谁能用</th></tr>
+        <tr><td>公布运价</td><td>航司在 ATPCO 发布的标准价，所有渠道一致</td><td>所有人</td></tr>
+        <tr><td>私价（CAT35）</td><td>航司与大代理谈判的定向价，指定代理可见</td><td>签约代理</td></tr>
+        <tr><td>净价 Net Fare</td><td>不含佣金的底价，代理自己加利润</td><td>按协议</td></tr>
+        <tr><td>促销价</td><td>限时限量的活动价</td><td>指定市场/渠道</td></tr>
+      </table>
+      <p><b>Fare Basis（票价代码）怎么读：</b>如 <code>YOWCN</code> = Y 舱 + 单程（OW）+ 中国始发；<code>BEE30</code> = B 舱 + 特价类型 + 30 天有效期；各航司编码规则不同，但<b>首字母通常对应订座舱位</b>，这是判断「这个价能不能退改」的第一眼线索。</p>
+      <p><b>一张国际票的价格是怎么拼出来的：</b></p>
+      <div class="codebox">① 运价基础 Fare        ：NUC 计价（中性货币单位）× ROE 汇率 → 人民币票价
+② 税费 Taxes          ：YQ/YR 燃油 + 各国机场税/过境税/安检税 → XT 汇总
+③ 总价 Total          ：票价 + 税费
+④ 代理收入            ：代理费/服务费（现在多为零佣金，靠服务费或差价）</div>
+      <p><b>常见税项（不同国家差异很大）：</b></p>
+      <table class="tbl">
+        <tr><th style="width:90px">代码</th><th>含义</th><th>备注</th></tr>
+        <tr><td><code>YQ / YR</code></td><td>燃油附加费</td><td>随油价调整，国际票常见</td></tr>
+        <tr><td><code>XT</code></td><td>其他税种合计</td><td>回显里一串税，展开看明细</td></tr>
+        <tr><td><code>CN</code></td><td>中国机场建设费</td><td>国内出发常见</td></tr>
+        <tr><td><code>DE / RA / GB / US</code></td><td>德国/意大利/英国/美国的机场税、安检税、APD</td><td>英国 APD 按舱位和距离，商务舱很贵</td></tr>
+      </table>
+      <p><b>TST（Transitional Stored Ticket）逐行看：</b></p>
+      <div class="codebox">TST 001  PEK001
+FARE  CNY 4680.00      ← 票价
+TAX   CNY 420.00 XT    ← 税费合计
+TOTAL CNY 5100.00      ← 客人要付的钱
+FARE BASIS  YOWCN      ← 票价代码（判断退改）
+BAGGAGE     2PC        ← 行李额（2件）
+ENDORSEMENT /NONREF    ← 签注：不可退等限制</div>
+      <table class="tbl">
+        <tr><th style="width:110px">字段</th><th>看什么</th><th>错了会怎样</th></tr>
+        <tr><td>FARE</td><td>与 PAT:A/FQD 查到的价一致</td><td>少收钱=自己贴，多收=投诉</td></tr>
+        <tr><td>TAX</td><td>税项齐全（YQ/XT 等）</td><td>漏税出票会被 ADM 追缴</td></tr>
+        <tr><td>TOTAL</td><td>报价与收款一致</td><td>报价/收款不一致是高频差错</td></tr>
+        <tr><td>FARE BASIS</td><td>与客人确认的退改条件匹配</td><td>用错票价代码=退改政策全错</td></tr>
+        <tr><td>BAGGAGE</td><td>PC=件数，KG=重量</td><td>说错行李额，机场补钱</td></tr>
+        <tr><td>ENDORSEMENT</td><td>NONREF/NOCHG 等限制</td><td>不可退的票承诺可退=赔钱</td></tr>
+      </table>
+      <p><b>行李额两种标法：</b><code>2PC</code> = 2 件（每件 23kg）；<code>30KG</code> = 总重 30kg。<b>报价时一定要把行李额念给客人</b>，这是投诉重灾区。</p>
+      <div class="tip">💡 报价话术：「含税总价 5100 元，其中票价 4680、税费 420；含 2 件 23kg 托运；这张票不可退，改期收 800 元加差价；出票后 30 分钟内给您发行程单。」——票价、税、行李、退改、时限，五件事一次说清。</div>
+      <p><b>私价与协议价：</b>大客户/协议公司会用 CAT35 私价或 Tour Code。私价通常有<b>不可展示、指定航段、指定舱位</b>的限制，报价时不能把私价当公布价卖给散客——违规使用会被航司开 ADM。</p>
+    </div>
+  </div>
+
+  <div class="card acc">
+    <div class="acc-head">模块 5｜出票：三件套、票号与 20 项检查<span style="color:var(--muted);font-weight:normal;font-size:12px">最不能出错的一步</span></div>
+    <div class="acc-body">
+      <p><b>出票前 20 项检查（照着数一遍，30 秒）：</b></p>
+      <ol style="margin-left:18px;font-size:13px;line-height:1.9">
+        <li>姓名拼写与护照一致（姓/名顺序、中间名、称谓）</li>
+        <li>旅客类型正确：成人/儿童/婴儿，人数对得上</li>
+        <li>航段：出发地、目的地、日期、航班号全对</li>
+        <li>航段状态是 RR/HK（不是 HL 候补）</li>
+        <li>舱位与报价的舱位一致</li>
+        <li>时刻/转机衔接 ≥ MCT</li>
+        <li>证件 SSR DOCS 已录且字段正确</li>
+        <li>联系方式（手机/邮箱）已录</li>
+        <li>特殊餐食/轮椅/摇篮已申请</li>
+        <li>常客卡号已录（如有）</li>
+        <li>运价与 TST 已生成，FARE 与报价一致</li>
+        <li>税费齐全，TOTAL 与收款一致</li>
+        <li>FARE BASIS 与客人确认的退改条件一致</li>
+        <li>行李额已告知客人</li>
+        <li>签注（ENDORSEMENT）无异常限制</li>
+        <li>出票时限内（TKTL 未过期）</li>
+        <li>支付已到账/已授权（信用卡需授权码）</li>
+        <li>发票抬头/税号已确认</li>
+        <li>同一 PNR 无重复出票</li>
+        <li>客人已知晓值机、行李、签证要求</li>
+      </ol>
+      <p><b>ETERM 的「三件套」（出票前必输）：</b></p>
+      <div class="codebox">FN:FCNY4680.00/SCNY4680.00/C3.00/TCNY50.00CN/TCNY370.00YQ   ← 票价组：F 票价 / S 实收 / C 代理费率 / T 税项（此处 50+370=420）
+FC:PEK CA FRA 4680.00Y CNY4680.00END                ← 票价计算行（运价横式）
+FP:CASH,CNY                                          ← 付款方式：CASH/CHECK/CC + 币种
+EI:NONREF/NOCHG                                      ← 签注（按运价规则填）
+@                                                    ← 封口后再出票
+ETDZ:1                                               ← 电子客票出票（1=打票机号）</div>
+      <p><b>四大系统出票指令对照：</b></p>
+      <table class="tbl">
+        <tr><th>系统</th><th>计价</th><th>出票</th><th>验票</th></tr>
+        <tr><td>ETERM</td><td><code>PAT:A / QTE</code> → <code>FN/FC/FP</code></td><td><code>ETDZ:1</code></td><td><code>DETR:TN/票号</code></td></tr>
+        <tr><td>Amadeus</td><td><code>FXP</code>（TST）</td><td><code>TTP</code></td><td><code>TWD/TKT票号</code></td></tr>
+        <tr><td>Sabre</td><td><code>WP</code></td><td><code>W¥EM</code>（按配置）</td><td><code>WETR</code>/<code>WEPN</code></td></tr>
+        <tr><td>Galileo</td><td><code>FQ</code></td><td><code>TKP</code></td><td><code>TKT</code> 查询</td></tr>
+      </table>
+      <p><b>票号怎么读：</b>13 位 = 3 位航司票证代码 + 10 位序号，如 <code>999-1234567890</code>。999=国航、781=东航、784=南航、125=英航、220=汉莎。<b>一张票可以有多个票联（coupon）</b>，每段一个；婴儿票通常是单独一张 13 位票号并关联成人票。</p>
+      <p><b>支付与授权：</b>现金/对公转账直接确认到账；信用卡要拿<b>授权码</b>并核对持卡人姓名、卡国与行程是否匹配——高价值、单程、深夜、第三国卡，四项占两项就要人工审核，这是盗刷教科书特征。</p>
+      <p><b>出票失败的常见原因：</b></p>
+      <table class="tbl">
+        <tr><th style="width:190px">报错/现象</th><th>原因</th><th>处理</th></tr>
+        <tr><td>SEATS / UNABLE TO SELL</td><td>座位被取消或舱位关舱</td><td>重新查座，改舱或改航班</td></tr>
+        <tr><td>TIME</td><td>超过出票时限</td><td>重新订座，重新计价</td></tr>
+        <tr><td>NEED TST / FARE</td><td>没计价或 TST 不完整</td><td>先 FXP/PAT:A，再出票</td></tr>
+        <tr><td>NAME MISMATCH</td><td>PNR 姓名与票面不一致</td><td>核对 NM，必要时改 PNR</td></tr>
+        <tr><td>FORMAT</td><td>FN/FC/FP 格式错</td><td>逐字段核对金额/币种/代码</td></tr>
+        <tr><td>出票成功但客人没收到</td><td>邮箱错/行程单未发</td><td>DETR 查票号，重发行程单</td></tr>
+      </table>
+      <p class="muted">出票动作本身只有几秒，真正决定成败的是前面 19 项检查——老票务的口头禅是「宁可慢 30 秒，不要赔 3000 块」。</p>
+    </div>
+  </div>
+
+  <div class="card acc">
+    <div class="acc-head">模块 6｜交付与售后：票出了，服务才刚开始<span style="color:var(--muted);font-weight:normal;font-size:12px">交付清单</span></div>
+    <div class="acc-body">
+      <p><b>出票后 5 分钟内要交付的东西：</b></p>
+      <ul style="margin-left:18px;font-size:13.5px">
+        <li><b>电子客票号 + 记录编号</b>：让客人能查票。</li>
+        <li><b>行程单</b>（PDF）：航班号、时刻、航站楼、行李额、票号。</li>
+        <li><b>报销凭证/发票</b>：按抬头和税号开，电子发票发邮箱。</li>
+        <li><b>值机提醒</b>：国际航班一般提前 3 小时到机场，在线值机开放时间。</li>
+        <li><b>签证/过境提醒</b>：目的地签证、中转国过境签、护照有效期。</li>
+        <li><b>行李规则</b>：件数/重量/超规费用，廉航尤其要说清。</li>
+        <li><b>退改说明</b>：这张票能不能退、改期怎么收费。</li>
+      </ul>
+      <p><b>航班变动（最容易出投诉）：</b>航司取消/大幅延误属于<b>非自愿</b>，旅客可免费改签或全额退款。收到航变通知后：① 先通知客人；② 给出 2–3 个改签方案；③ 确认新航段并重出票；④ 涉及过夜要协助住宿。别等客人自己发现。</p>
+      <p><b>查票与验票：</b></p>
+      <table class="tbl">
+        <tr><th>系统</th><th>按票号查</th><th>按证件/姓名查</th><th>状态含义</th></tr>
+        <tr><td>ETERM</td><td><code>DETR:TN/999-1234567890</code></td><td><code>DETR:NI/证件号</code>、<code>DETR:NM/姓名</code></td><td>OPEN FOR USE=有效 / USED=已用 / REFUNDED=已退 / EXCHANGED=已换开</td></tr>
+        <tr><td>Amadeus</td><td><code>TWD/TKT125-1234567890</code></td><td><code>TWD</code> 配合 PNR</td><td>同上</td></tr>
+      </table>
+      <div class="tip">💡 客人说「票查不到/不能登机」：先按证件号查票号和状态。OPEN FOR USE 却登不了机，多半是<b>姓名与证件不符</b>或证件过期；REFUNDED 就是已经退票了。</div>
+    </div>
+  </div>
+
+  <div class="card acc">
+    <div class="acc-head">模块 7｜特殊票种与特殊旅客：12 种场景的处理差异<span style="color:var(--muted);font-weight:normal;font-size:12px">面试常问</span></div>
+    <div class="acc-body">
+      <table class="tbl">
+        <tr><th style="width:112px">场景</th><th>规则要点</th><th>操作差异 / 坑</th></tr>
+        <tr><td>儿童 CHD</td><td>2–11 岁，按出发日算；一般成人票价的 75%，有单独税费</td><td>用 CHD 标记出票，别用成人票</td></tr>
+        <tr><td>婴儿 INF</td><td>&lt;2 岁，不占座，须成人陪同；票价通常成人 10%</td><td>单独票号并关联成人；一个成人一般只能带 1 个婴儿</td></tr>
+        <tr><td>留学生票</td><td>行李额高（常 2–3 件），需学生签证/录取通知</td><td>证件不符会被拒绝登机，出票前收齐材料</td></tr>
+        <tr><td>劳务票</td><td>目的地劳工签证，行李额较高</td><td>确认签证类型，避免用旅游票出票</td></tr>
+        <tr><td>海员票</td><td>需海员证，行程常为单程接船</td><td>证件类型特殊，DOCS 要选对</td></tr>
+        <tr><td>团队票</td><td>一般 10 人以上，需申请团队价，名单一次性提交</td><td>改名/退团规则与散客不同，先谈清楚</td></tr>
+        <tr><td>代码共享</td><td>销售航班号与实际承运人不同</td><td>值机柜台、行李、退改按实际承运人确认</td></tr>
+        <tr><td>联程/中转</td><td>同票有联运保护，行李可直挂</td><td>跨联盟要确认协议；转机时间 ≥ MCT</td></tr>
+        <tr><td>缺口程 Open Jaw</td><td>去程 A→B，回程 C→A（B≠C）</td><td>需组合运价，可能比往返贵，报价要算清</td></tr>
+        <tr><td>Open 票</td><td>回程日期不定，先占位后确认</td><td>有效期和改期规则要说明，别当普通票卖</td></tr>
+        <tr><td>多目的地</td><td>3 段以上不同城市</td><td>分段计价可能更便宜，注意行李与转机</td></tr>
+        <tr><td>UM 无成人陪伴</td><td>5–12 岁单独乘机，需申请 UMNR</td><td>多数航司只收直飞，家长接送手续</td></tr>
+      </table>
+      <p class="muted">共同原则：<b>特殊票种先确认资质与规则，再报价；不确定就问航司/看运价规则，别自己猜。</b></p>
+    </div>
+  </div>
+
+  <div class="card acc">
+    <div class="acc-head">模块 8｜ADM 高发点与出票后自查<span style="color:var(--muted);font-weight:normal;font-size:12px">罚单从哪来</span></div>
+    <div class="acc-body">
+      <table class="tbl">
+        <tr><th style="width:150px">错误类型</th><th>典型场景</th><th>后果</th><th>防范</th></tr>
+        <tr><td>姓名错</td><td>拼写、姓/名颠倒、漏中间名</td><td>无法登机，退票重开</td><td>对照护照逐字核，出票前二次确认</td></tr>
+        <tr><td>日期/航段错</td><td>订错日期、漏一段</td><td>退改损失 + ADM</td><td>RT 回读，逐段念给客人确认</td></tr>
+        <tr><td>舱位/运价错</td><td>用错 Fare Basis、私价当公布价</td><td>补差 + 罚单</td><td>核对 TST 与报价，私价查授权</td></tr>
+        <tr><td>税错</td><td>漏税、儿童税按成人</td><td>航司追缴</td><td>看 TST 税项明细，儿童单独计价</td></tr>
+        <tr><td>重复出票</td><td>网络卡顿重复点出票</td><td>退票损失手续费</td><td>出票前查 PNR 是否已有票号</td></tr>
+        <tr><td>超时限</td><td>过了 TKTL 才出票</td><td>座位取消/价格变动</td><td>盯 TKTL，旺季提前出</td></tr>
+        <tr><td>非自愿误收</td><td>航变还收改期费</td><td>ADM + 投诉</td><td>先判自愿/非自愿，留证据</td></tr>
+      </table>
+      <p><b>出票后 10 项自查（当天完成）：</b></p>
+      <ol style="margin-left:18px;font-size:13px">
+        <li>票号已生成，PNR 状态正常</li>
+        <li>票面姓名/航段/日期与 PNR 一致</li>
+        <li>TST 金额与收款一致</li>
+        <li>行程单已发客人</li>
+        <li>发票/报销凭证已处理</li>
+        <li>常客卡号已录</li>
+        <li>特殊服务已确认</li>
+        <li>客人已知晓值机/行李/签证要求</li>
+        <li>异常订单已记录（改期/退票风险）</li>
+        <li>交接班备注已写</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="card acc">
+    <div class="acc-head">模块 9｜工位节奏与 7 天训练法<span style="color:var(--muted);font-weight:normal;font-size:12px">从会到熟</span></div>
+    <div class="acc-body">
+      <p><b>一天的节奏：</b></p>
+      <ul style="margin-left:18px;font-size:13.5px">
+        <li><b>班前 15 分钟</b>：看昨日遗留（待出票、待改期）、今日航班变动、汇率与航司公告。</li>
+        <li><b>上午</b>：集中处理出票与报价，TKTL 临期的先出。</li>
+        <li><b>下午</b>：处理退改、对账、异常单；跟客人确认次日行程。</li>
+        <li><b>班后 15 分钟</b>：未出票清单交接、异常登记、明日待办。</li>
+      </ul>
+      <p><b>7 天训练法：</b></p>
+      <table class="tbl">
+        <tr><th>天</th><th>练什么</th><th>达标标准</th></tr>
+        <tr><td>D1</td><td>接单 15 项 + 姓名规则</td><td>能背出清单，说出 5 种姓名错误</td></tr>
+        <tr><td>D2</td><td>查航班 + 读 AV/AN 回显</td><td>30 秒内选出 3 个可订航班</td></tr>
+        <tr><td>D3</td><td>建 PNR（含证件/SSR）</td><td>不看提示完成 12 步</td></tr>
+        <tr><td>D4</td><td>计价与 TST</td><td>能解释每一个税项和 Fare Basis</td></tr>
+        <tr><td>D5</td><td>出票 + 验票</td><td>20 项检查 5 分钟内过完</td></tr>
+        <tr><td>D6</td><td>特殊票种 + 异常</td><td>说出 6 种特殊场景的处理差异</td></tr>
+        <tr><td>D7</td><td>全流程仿真</td><td>零提示、零错误完成一次</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <h2 class="sec">🖥️ 全流程仿真 <span class="sub">22 步 · 带状态 · Amadeus 国际出票</span></h2>
+  <div class="card">
+    <p>这套仿真和前面的演示终端不同：它会<b>记住你建的每一个元素</b>——航段、姓名、证件、TST、票号，右侧「当前单据」实时更新；操作顺序错了会给出真实系统风格的报错。建议先不看答案跑一遍，再对照模块 5 的 20 项检查复盘。</p>
+    <div class="tip">💡 输入不区分大小写；卡住了点「💡 提示」，「📝 给我答案」会直接填入正确指令。整条流程走完约 10 分钟。</div>
+  </div>
+  <div id="flowLab"></div>
 </section>
 
 <!-- ============ 打印速查表 ============ -->
@@ -3163,6 +3565,275 @@ makeLab({
   done:'🏆 换开完成！\n换开四要素：原票价值（FO行）→ 新票价（FXP）→ 手续费（Cat16）→ 差额/残值。\n本案例：5380−4680+200 = 补收CNY900，旧票125-1234567890已EXCHANGED，新票125-9876543210生成。\nADM 提示：FO行票号和金额必须与 DETR 核对无误。',
   respond:amaChgRespond
 });
+
+/* ================= 国际出票全流程仿真（带状态机） ================= */
+var FLOW_STEPS = [
+ {phase:'① 接单与查价', task:'登录系统（工作号 1001AB / 密码 SU）', hint:'格式：JI工作号/密码', ans:'JI1001AB/SU',
+  test:/^JI1001AB\/SU$/,
+  run:function(){ return 'AGENT SIGN IN COMPLETE\n工作号 1001AB 已登录 · Office PEK001 · 出票/退票权限正常'; },
+  why:'工作号决定权限和责任归属：出票、退票、改期都记在这个号下，出问题能追溯到人。'},
+ {phase:'① 接单与查价', task:'查 10 月 20 日 北京→法兰克福 的可用航班', hint:'格式：AN日期城市对，如 AN20OCTPEKFRA', ans:'AN20OCTPEKFRA',
+  test:/^AN20OCTPEKFRA$/,
+  run:function(){ return 'AN20OCTPEKFRA\n1  CA931  PEKFRA  1345 1835  77W  0 M  J9 C9 D9 Z9 Y9 B9 M9 H9 K9 L9\n2  LH721  PEKFRA  1030 1435  388  0 M  J9 C9 D9 Z9 Y9 B9 M9 H9 K9 L9\n3  CA965* PEKFRA  0200 0540  789  0 M  Y9 B9 M9 H9 K9 L9\n（Y9=Y舱有9个以上座位；*为代码共享，需确认实际承运人）'; },
+  why:'先看舱位余座再报价：要的舱位没座，报得再准也出不了票。'},
+ {phase:'① 接单与查价', task:'查看第 1 行 CA931 的航班详情', hint:'格式：DO+行号', ans:'DO1',
+  test:/^DO1$/,
+  run:function(){ return 'CA931 PEKFRA 1345 1835 77W\nMEAL: HOT MEAL   STOP: 0（直飞）\nE0/77W'; },
+  why:'机型、餐食、经停决定旅客体验，也是报价时体现专业度的细节。'},
+ {phase:'① 接单与查价', task:'查这条航线的公布运价（先看票价水平）', hint:'格式：FQD 城市对', ans:'FQD PEKFRA',
+  test:/^FQD PEKFRA$/,
+  run:function(){ return 'FQD PEKFRA\nCA  Y  CNY 4680.00\nCA  B  CNY 6120.00\nLH  Y  CNY 5230.00'; },
+  why:'先看票价水平，再决定推荐哪个舱位；别一上来就订最贵的，也别只报最便宜的。'},
+
+ {phase:'② 订座与建 PNR', task:'从第 1 行订 1 个 Y 舱座位', hint:'格式：SS行号舱位人数', ans:'SS1Y1',
+  test:/^SS1Y1$/,
+  run:function(st){ st.segs.push('CA931 Y 20OCT PEKFRA HK1 1345 1835 77W'); return '1 CA931 Y 20OCT PEKFRA HK1 1345 1835 77W\n（HK=已确认，订座成功）'; },
+  why:'只有 HK/RR 才是确认；HL 是候补，没确认不能出票。'},
+ {phase:'② 订座与建 PNR', task:'录入旅客姓名：ZHANG/SAN 先生（1 人）', hint:'格式：NM人数姓/名 称谓', ans:'NM1ZHANG/SAN MR',
+  test:/^NM1ZHANG\/SAN MR$/,
+  run:function(st){ st.name='ZHANG/SAN MR'; return '1.ZHANG/SAN MR（姓名已录入）'; },
+  why:'姓在前、名在后，加称谓；拼写必须与护照完全一致，错一个字母可能无法登机。'},
+ {phase:'② 订座与建 PNR', task:'录入联系电话：北京 13800138000', hint:'格式：AP 城市 号码', ans:'AP PEK 13800138000',
+  test:/^AP PEK 13800138000$/,
+  run:function(st){ st.phone='PEK 13800138000'; return 'AP PEK 13800138000（联系组已录入）'; },
+  why:'联系方式是航班变动通知的唯一通道，必须录旅客真实手机号。'},
+ {phase:'② 订座与建 PNR', task:'录入邮箱（接收行程单和电子发票）', hint:'格式：APE- 邮箱', ans:'APE- ZHANG.SAN@EXAMPLE.COM',
+  test:/^APE- [A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/,
+  run:function(st){ st.email='ZHANG.SAN@EXAMPLE.COM'; return 'APE- ZHANG.SAN@EXAMPLE.COM（邮箱已录入）'; },
+  why:'出票后第一时间发行程单和发票，邮箱错了客人就收不到。'},
+ {phase:'② 订座与建 PNR', task:'录入护照信息（SSR DOCS）', hint:'按答案格式照抄：SR DOCS 航司 状态/类型/国籍/号码/国籍/生日/性别/有效期/姓/名', ans:'SR DOCS CA HK1/P/CN/E12345678/CN/10OCT85/M/20OCT36/ZHANG/SAN',
+  test:/^SR DOCS CA HK1\/P\/CN\/[A-Z0-9]+\/CN\/\d{2}[A-Z]{3}\d{2}\/M\/\d{2}[A-Z]{3}\d{2}\/ZHANG\/SAN$/,
+  run:function(st){ st.docs=true; return 'SSR DOCS CA HK1/P/CN/E12345678/CN/10OCT85/M/20OCT36/ZHANG/SAN\n（证件信息已录入，APIS 用）'; },
+  why:'DOCS 是国际票的 APIS 数据：证件号、国籍、生日、有效期、性别、姓名逐位都要对，错了值机被拒。'},
+ {phase:'② 订座与建 PNR', task:'申请素食餐（VGML）', hint:'格式：SR SPML 航司 状态/餐食代码', ans:'SR SPML CA HK1/VGML',
+  test:/^SR SPML CA HK1\/[A-Z]{4}$/,
+  run:function(st){ st.meal=true; return 'SSR SPML CA HK1/VGML（特殊餐食已申请）'; },
+  why:'特殊餐食一般起飞前 24–48 小时截止，越早申请越稳。'},
+ {phase:'② 订座与建 PNR', task:'录入常客卡号：CA-1234567890', hint:'格式：SR FQTV 航司-卡号', ans:'SR FQTV CA-1234567890',
+  test:/^SR FQTV CA-\d+$/,
+  run:function(st){ st.fqtv=true; return 'SSR FQTV CA-1234567890（常客卡号已录入）'; },
+  why:'卡号要录到对应航司，里程才累计得上；代码共享航班按实际承运人累计。'},
+ {phase:'② 订座与建 PNR', task:'设置出票时限：10 月 20 日前出票', hint:'指令：TKTL20OCT', ans:'TKTL20OCT',
+  test:/^TKTL20OCT$/,
+  run:function(st){ st.tktl='20OCT'; return 'TK TL20OCT（出票时限已设置）'; },
+  why:'出票时限是座位保留的截止时间，超时未出票座位自动取消，价格也可能变。'},
+ {phase:'② 订座与建 PNR', task:'录入「收到自」：ZHANG', hint:'封口前必填，格式：RF 姓名', ans:'RF ZHANG',
+  test:/^RF ZHANG$/,
+  run:function(st){ st.rf=true; return 'RF ZHANG（收到自：ZHANG）'; },
+  why:'收到自（Received From）是封口必填项，代表这单是谁受理的，出现纠纷时是证据。'},
+ {phase:'② 订座与建 PNR', task:'封口保存，生成记录编号', hint:'指令：ET（End Transaction）', ans:'ET',
+  test:/^ET$/,
+  run:function(st){ st.locator='2ABC3D'; return '--- RLR ---\nRP/PEK001/PEK001  20OCT26/0915Z  2ABC3D\n✔ PNR 已封口，记录编号：2ABC3D'; },
+  why:'封口才真正写入主机；不封口等于没保存，关掉窗口就全没了。'},
+ {phase:'② 订座与建 PNR', task:'用记录编号提取 PNR，逐项回读', hint:'格式：RT记录编号', ans:'RT2ABC3D',
+  test:/^RT2ABC3D$/,
+  run:function(st){ return flowPnrText(st)+'\n（回读检查：姓名/航段/状态/联系/时限/证件/餐食/常客）'; },
+  why:'封口后必须回读。老票务的 8 项核对：姓名、航段、日期时刻、舱位、状态码、人数、联系、SSR。'},
+
+ {phase:'③ 计价', task:'对 PNR 计价，生成 TST', hint:'指令：FXP', ans:'FXP',
+  test:/^FXP$/,
+  run:function(st){ st.tst={fare:4680,tax:420,total:5100,fb:'YOWCN',bag:'2PC'}; return 'FXP\nFARE  CNY 4680.00\nTAX   CNY 420.00 XT\nTOTAL CNY 5100.00\nTST 已生成（FARE BASIS YOWCN / BAGGAGE 2PC）'; },
+  why:'FXP 让系统按运价规则自动算价并生成 TST；没有 TST 就不能出票。'},
+ {phase:'③ 计价', task:'查看 TST 明细', hint:'指令：TQT', ans:'TQT',
+  test:/^TQT$/,
+  run:function(st){ return flowTstText(st); },
+  why:'TST 是出票依据：票价、税、总价、Fare Basis、行李额、签注，每一项都要和报价对上。'},
+ {phase:'③ 计价', task:'查第 1 个运价的规则条款（退改/行李）', hint:'指令：FQN1', ans:'FQN1',
+  test:/^FQN1$/,
+  run:function(){ return 'FARE RULES — CAT 16\nCHANGE  : CNY 800.00（每次）\nREFUND  : NON-REFUNDABLE\nBAGGAGE : 2PC（每件23KG）\nNO-SHOW : 改期费上浮'; },
+  why:'报价前必须看 Cat16：能不能退、改期多少钱、no-show 怎么算，说错了就是投诉或 ADM。'},
+
+ {phase:'④ 出票', task:'出电子客票', hint:'指令：TTP（Ticket Print）', ans:'TTP',
+  test:/^TTP$/,
+  run:function(st){ st.ticket='999-1234567890'; return '✔ TICKET ISSUED\nTKT 999-1234567890\n（13位票号：前3位999=国航票证代码，本案例为教学演示）'; },
+  why:'出票成功后 PNR 里会带票号，客票状态为 OPEN FOR USE（有效可用）。'},
+ {phase:'④ 出票', task:'按票号验票', hint:'格式：TWD/TKT票号', ans:'TWD/TKT999-1234567890',
+  test:/^TWD\/TKT999-1234567890$/,
+  run:function(){ return 'TKT 999-1234567890\nNAME  ZHANG/SAN MR\nCA931 Y 20OCT PEKFRA 1345\nSTATUS OPEN FOR USE\nBAGGAGE 2PC'; },
+  why:'验票确认姓名、航段、状态；这一步能抓出 90% 的出票错误（姓名、日期、舱位）。'},
+ {phase:'④ 出票', task:'出票后再回读 PNR，确认票号已挂上', hint:'格式：RT记录编号', ans:'RT2ABC3D',
+  test:/^RT2ABC3D$/,
+  run:function(st){ return flowPnrText(st); },
+  why:'PNR 与票面必须一致：航段、姓名、票号对不上，就是掉段或错票，越早发现越好补救。'},
+
+ {phase:'⑤ 交付', task:'在 PNR 里记录「行程单已发客人」', hint:'格式：RM 备注内容', ans:'RM ITIN SENT TO PAX 20OCT',
+  test:/^RM .+$/,
+  run:function(){ return 'RM ITIN SENT TO PAX 20OCT（内部备注已录入）'; },
+  why:'交付记录写进 PNR，后续有争议可查；同时提醒客人值机时间、行李额和签证要求。'}
+];
+
+function flowPnrText(st){
+  var L = ['--- RLR ---', 'RP/PEK001/PEK001  20OCT26/0915Z  ' + (st.locator || '')];
+  if(st.name){ L.push('1.' + st.name); }
+  st.segs.forEach(function(s, i){ L.push((i + 2) + ' ' + s); });
+  if(st.phone){ L.push('AP ' + st.phone); }
+  if(st.email){ L.push('APE- ' + st.email); }
+  if(st.tktl){ L.push('TK TL' + st.tktl); }
+  if(st.docs){ L.push('SSR DOCS CA HK1/P/CN/E12345678/CN/10OCT85/M/20OCT36/ZHANG/SAN'); }
+  if(st.meal){ L.push('SSR SPML CA HK1/VGML'); }
+  if(st.fqtv){ L.push('SSR FQTV CA-1234567890'); }
+  if(st.rf){ L.push('RF ZHANG'); }
+  if(st.tst){ L.push('TST 001  TOTAL CNY ' + st.tst.total.toFixed(2)); }
+  if(st.ticket){ L.push('TKT 999-1234567890'); }
+  return L.join('\n');
+}
+function flowTstText(st){
+  var t = st.tst || {fare:4680, tax:420, total:5100, fb:'YOWCN', bag:'2PC'};
+  return 'TST 001  PEK001\nFARE  CNY ' + t.fare.toFixed(2) + '\nTAX   CNY ' + t.tax.toFixed(2) + ' XT\nTOTAL CNY ' + t.total.toFixed(2) + '\nFARE BASIS ' + t.fb + '\nBAGGAGE    ' + t.bag + '\nENDORSEMENT /NONREF';
+}
+
+function makeFlowLab(){
+  var wrap = document.getElementById('flowLab');
+  if(!wrap){ return; }
+  var total = FLOW_STEPS.length;
+  wrap.innerHTML =
+    '<div class="lab-grid">' +
+      '<div class="card lab-task">' +
+        '<div class="weekbar"><h3>🖥️ 全流程仿真</h3><span class="badge blue" id="flowProg">0/' + total + '</span></div>' +
+        '<div class="progress"><i id="flowBar" style="width:0%"></i></div>' +
+        '<div class="flow-phase" id="flowPhase"></div>' +
+        '<div class="lab-steps" id="flowSteps"></div>' +
+        '<div class="lab-btns">' +
+          '<button class="btn btn-a" id="flowHint">💡 提示</button>' +
+          '<button class="btn btn-o" id="flowAns">📝 给我答案</button>' +
+          '<button class="btn btn-r" id="flowReset">🔄 重新开始</button>' +
+        '</div>' +
+      '</div>' +
+      '<div>' +
+        '<div class="term-wrap">' +
+          '<div class="term-bar"><span>● ● ●</span><b>Amadeus 仿真终端</b><span class="muted2">国际出票 · 教学演示</span></div>' +
+          '<div class="term-scr" id="flowOut"></div>' +
+          '<div class="term-in"><span class="prompt">&gt;</span><input id="flowIn" autocomplete="off" spellcheck="false" placeholder="输入指令，按回车执行…"></div>' +
+        '</div>' +
+        '<div class="flow-why" id="flowWhy" style="display:none"></div>' +
+        '<div class="flow-docs" id="flowDocs"></div>' +
+      '</div>' +
+    '</div>';
+
+  var out = document.getElementById('flowOut');
+  var inp = document.getElementById('flowIn');
+  var docsEl = document.getElementById('flowDocs');
+  var whyEl = document.getElementById('flowWhy');
+  var cur = 0, hints = 0, answers = 0, done = false;
+  var st = newFlowState();
+
+  function newFlowState(){
+    return {segs:[], name:'', phone:'', email:'', docs:false, meal:false, fqtv:false, tktl:'', rf:false, locator:'', tst:null, ticket:null};
+  }
+  function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+  function print(text, cls){
+    var d = document.createElement('div');
+    d.className = cls || 'sys';
+    d.textContent = text;
+    out.appendChild(d);
+    out.scrollTop = out.scrollHeight;
+  }
+  function renderDocs(){
+    var cards = [];
+    if(st.segs.length || st.name){
+      cards.push('<div class="flow-doc"><h4>PNR 记录 ' +
+        (st.locator ? '<span class="tag">已封口 ' + st.locator + '</span>' : '<span class="tag" style="color:#b45309;background:#fdf3e2">未封口</span>') +
+        '</h4><pre>' + esc(flowPnrText(st)) + '</pre></div>');
+    }
+    if(st.tst){
+      cards.push('<div class="flow-doc"><h4>TST 计价记录 <span class="tag">已计价</span></h4><pre>' + esc(flowTstText(st)) + '</pre></div>');
+    }
+    if(st.ticket){
+      cards.push('<div class="flow-doc"><h4>电子客票 <span class="tag">已出票</span></h4><pre>' +
+        'TKT 999-1234567890\nNAME  ZHANG/SAN MR\nCA931 Y 20OCT PEKFRA\nSTATUS OPEN FOR USE\nBAGGAGE 2PC</pre></div>');
+    }
+    if(!cards.length){
+      cards.push('<div class="flow-doc empty"><h4>当前单据</h4><pre>还没有单据：订座成功后，这里会实时显示你的 PNR、TST 和客票。</pre></div>');
+    }
+    docsEl.innerHTML = cards.join('');
+  }
+  function refresh(){
+    var finished = done || cur >= total;
+    document.getElementById('flowProg').textContent = cur + '/' + total;
+    document.getElementById('flowBar').style.width = (cur / total * 100) + '%';
+    document.getElementById('flowPhase').textContent = finished ? '全部完成 🎉' : (FLOW_STEPS[cur].phase + ' · 第 ' + (cur + 1) + ' 步');
+    document.getElementById('flowSteps').innerHTML = FLOW_STEPS.map(function(s, i){
+      var cls = i < cur ? 'done' : (i === cur ? 'cur' : '');
+      var ic = i < cur ? '✅' : (i === cur ? '▶️' : '○');
+      return '<div class="st ' + cls + '"><span class="ic">' + ic + '</span><span>' + s.task + '</span></div>';
+    }).join('');
+    var box = document.getElementById('flowSteps');
+    var curEl = box.querySelector('.st.cur');
+    if(curEl){
+      var top = curEl.getBoundingClientRect().top - box.getBoundingClientRect().top + box.scrollTop;
+      box.scrollTop = Math.max(0, top - box.clientHeight / 2);
+    }
+  }
+  function finish(){
+    done = true;
+    print('', 'sys');
+    print('🏆 全流程完成！\n查价 → 订座 → 建 PNR（姓名/联系/证件/餐食/常客）→ 时限 → 封口 → 回读 → 计价 → TST → 查规则 → 出票 → 验票 → 交付记录', 'big');
+    var grade = answers > 0 ? '看答案完成，建议关掉答案再跑一遍' : (hints > 2 ? '提示用得偏多，再跑一遍会更顺' : '零提示/低提示完成，可以进入实操观察期了');
+    print('提示 ' + hints + ' 次 · 答案 ' + answers + ' 次 · ' + grade, 'hint');
+    print('出门前最后一遍：票号、姓名航段、金额、行程单、发票、常客、特殊服务、值机提醒、异常记录、交接备注。', 'task');
+    refresh();
+  }
+  function submit(){
+    var raw = inp.value;
+    var t = norm(raw);
+    inp.value = '';
+    if(!t){ return; }
+    print('> ' + raw, 'echo');
+    if(done){ print('流程已完成，点「🔄 重新开始」再练一遍。', 'warn'); return; }
+    var s = FLOW_STEPS[cur];
+    var ok = false;
+    try{ ok = s.test.test(t); }catch(e){ ok = false; }
+    if(ok){
+      var msg = s.run(st, t);
+      if(msg){ print(msg, 'ok'); }
+      if(s.why){
+        whyEl.style.display = 'block';
+        whyEl.innerHTML = '<b>为什么：</b>' + s.why;
+      }
+      cur++;
+      renderDocs();
+      refresh();
+      if(cur >= total){ finish(); }
+      return;
+    }
+    print('❌ 这条指令不对。\n当前任务：' + s.task + '\n再想想，或点「💡 提示」看格式。', 'err');
+  }
+
+  inp.addEventListener('keydown', function(e){ if(e.key === 'Enter'){ submit(); } });
+  document.getElementById('flowHint').addEventListener('click', function(){
+    if(done){ print('流程已完成 🎉', 'big'); return; }
+    hints++;
+    print('💡 提示：' + FLOW_STEPS[cur].hint, 'hint');
+  });
+  document.getElementById('flowAns').addEventListener('click', function(){
+    if(done){ return; }
+    answers++;
+    inp.value = FLOW_STEPS[cur].ans;
+    inp.focus();
+    print('已填入参考答案，按回车执行。', 'hint');
+  });
+  document.getElementById('flowReset').addEventListener('click', function(){
+    if(!confirm('重新开始整套仿真？当前进度会清空。')){ return; }
+    cur = 0; hints = 0; answers = 0; done = false;
+    st = newFlowState();
+    out.innerHTML = '';
+    whyEl.style.display = 'none';
+    renderDocs();
+    refresh();
+    print('┌────────────────────────────┐\n│  国际出票全流程仿真（1A）  │\n│  22 步走完一单国际票       │\n│  （教学演示数据）          │\n└────────────────────────────┘', 'big');
+    print('输入 HELP 之外的任意指令开始；卡住点「💡 提示」。', 'hint');
+    inp.focus();
+  });
+  out.addEventListener('click', function(){ inp.focus(); });
+
+  renderDocs();
+  refresh();
+  print('┌────────────────────────────┐\n│  国际出票全流程仿真（1A）  │\n│  22 步走完一单国际票       │\n│  （教学演示数据）          │\n└────────────────────────────┘', 'big');
+  print('任务：为 ZHANG/SAN 先生出一张 10 月 20 日 北京→法兰克福 的国航单程票。', 'task');
+  print('先输入登录指令；不确定格式就点「💡 提示」。', 'hint');
+  inp.focus();
+}
+makeFlowLab();
 
 /* ================= 数量同步（避免写死数字） ================= */
 function setText(id, val){ var el = document.getElementById(id); if(el){ el.textContent = val; } }
